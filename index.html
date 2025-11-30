@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Anna — Репетитор английского</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #ffd54f; /* warm yellow */
+      --bg2: #ff6b6b; /* coral */
+      --accent: #6b5bff; /* violet */
+      --glass: rgba(255,255,255,0.12);
+      --card: rgba(255,255,255,0.9);
+      --text-dark: #0d0d1a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      min-height:100vh; color:var(--text-dark);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      display:flex; align-items:center; justify-content:center; padding:40px;
+    }
+    .wrap{width:100%; max-width:1100px; background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(255,255,255,0.07)); border-radius:22px; box-shadow:0 12px 40px rgba(11,11,27,0.25); overflow:hidden; backdrop-filter: blur(6px);}
+    header{display:grid; grid-template-columns: 360px 1fr; gap:28px; padding:32px}
+
+    /* left */
+    .card-left{padding:22px; background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9)); border-radius:14px; box-shadow: 0 6px 18px rgba(11,11,27,0.08);}
+    .avatar{width:120px;height:120px;border-radius:16px; overflow:hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.12); border:6px solid rgba(255,255,255,0.8)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    h1{font-size:28px;margin:12px 0 4px}
+    p.role{margin:0;color:#4b4b60;font-weight:600}
+    .badges{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .badge{background:linear-gradient(90deg,var(--accent),#ff6b88); color:white; padding:6px 10px; border-radius:999px; font-weight:600; font-size:13px}
+    .meta{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+    .meta a{display:inline-flex; gap:10px; align-items:center; text-decoration:none; color:var(--text-dark); font-weight:600}
+    .btn-primary{display:inline-block;margin-top:14px;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,#ff9a00,#ff5c8a);color:white;font-weight:700;text-decoration:none;box-shadow:0 8px 18px rgba(255,90,120,0.28)}
+
+    /* right */
+    .card-right{padding:18px 32px 36px}
+    .intro{display:flex;justify-content:space-between;align-items:center}
+    .intro p{margin:0;max-width:68%}
+    .price{font-weight:800;font-size:20px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+    .feature{background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 16px rgba(11,11,27,0.06);font-weight:600;text-align:center}
+
+    .section{margin-top:20px}
+    .section h3{margin:0 0 12px}
+    .topics{display:flex;gap:10px;flex-wrap:wrap}
+    .topic{background:rgba(255,255,255,0.18);padding:8px 12px;border-radius:999px;font-weight:600}
+
+    .testimonials{display:flex;gap:10px;margin-top:12px}
+    .t{background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.9));padding:12px;border-radius:10px;flex:1}
+
+    footer{display:flex;justify-content:space-between;align-items:center;padding:18px 32px;border-top:1px dashed rgba(255,255,255,0.18)}
+    .contact-actions{display:flex; gap:12px}
+    .btn-ghost{padding:10px 14px;border-radius:10px;border:2px solid rgba(255,255,255,0.6);background:transparent;font-weight:700;text-decoration:none;color:white}
+
+    /* responsive */
+    @media (max-width:880px){header{grid-template-columns:1fr;gap:18px}.avatar{margin:0 auto}.intro p{max-width:100%}.features{grid-template-columns:repeat(2,1fr)}.wrap{padding:18px}}
+    @media (max-width:520px){.features{grid-template-columns:1fr}.card-left, .card-right{padding:12px}}
+
+    /* little pulse */
+    .pulse{position:relative}
+    .pulse::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow: 0 0 0 0 rgba(255,255,255,0.24);animation:pulse 3s infinite}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,0.14)}70%{box-shadow:0 0 80px 14px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+
+    /* small helper */
+    .muted{color:#4b4b60;font-weight:600}
+
+    /* contact form */
+    form.contact{display:grid;grid-template-columns:1fr 140px;gap:10px}
+    form.contact input, form.contact textarea{padding:10px;border-radius:8px;border:1px solid rgba(11,11,27,0.06);font-weight:600}
+    form.contact button{background:linear-gradient(90deg,var(--accent),#ff5c8a);color:white;padding:10px;border-radius:10px;border:0;font-weight:800}
+    @media (max-width:700px){form.contact{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <aside class="card-left pulse">
+        <div style="display:flex;gap:14px;align-items:center">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Аватар"></div>
+          <div>
+            <h1>Анна Иванова</h1>
+            <p class="role">Репетитор английского — разговор, экзамены, работа</p>
+            <div class="badges">
+              <span class="badge">CELTA</span>
+              <span class="badge">10 лет опыта</span>
+              <span class="badge">Онлайн / Офлайн</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta">
+          <a href="tel:+31201234567">📞 +31 20 123 4567</a>
+          <a href="mailto:anna.tutor@example.com">✉️ anna.tutor@example.com</a>
+          <a href="#schedule">🗓️ Забронировать урок</a>
+        </div>
+
+        <a class="btn-primary" href="mailto:anna.tutor@example.com?subject=Запись на урок&body=Здравствуйте%2C%20хочу%20записаться%20на%20урок">Записаться сейчас</a>
+
+        <div style="margin-top:18px;font-size:13px;color:#5a5768">Скачать контакты:</div>
+        <a class="muted" href='data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0AVERSION%3A3.0%0AN%3AIvanova%3BAnna%0AFN%3AAnna%20Ivanova%0ATEL%3BTYPE%3DCELL%3A%2B31201234567%0AEMAIL%3Aanna.tutor%40example.com%0AORG%3APrivate%20Tutor%0AEND%3AVCARD' download="Anna-Ivanova.vcf">⬇️ Скачать vCard</a>
+      </aside>
+
+      <section class="card-right">
+        <div class="intro">
+          <p style="font-size:16px">Я помогаю взрослым и школьникам быстро улучшать разговорные навыки и уверенно сдавать экзамены. Уроки — интерактивные, с живой речью, практикой и аккуратной грамматикой только по делу.</p>
+          <div class="price">от 25€ / 60 мин</div>
+        </div>
+
+        <div class="features section">
+          <div class="feature">Индивидуальная программа</div>
+          <div class="feature">Бесплатное пробное 30 мин</div>
+          <div class="feature">Материалы + домашка</div>
+        </div>
+
+        <div class="section">
+          <h3>Чему научимся</h3>
+          <div class="topics">
+            <span class="topic">Разговорная практика</span>
+            <span class="topic">Подготовка к IELTS</span>
+            <span class="topic">Академическая писменность</span>
+            <span class="topic">Бизнес-английский</span>
+            <span class="topic">Фонетика и произношение</span>
+            <span class="topic">Экзамены (GCSE, A-level)</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Отзывы</h3>
+          <div class="testimonials">
+            <div class="t">"Анна сделала английский живым — говорю свободно уже через 3 месяца." — Мария</div>
+            <div class="t">"Подготовка к IELTS: сдала на 7.0, спасибо!" — Алексей</div>
+          </div>
+        </div>
+
+        <div id="schedule" class="section">
+          <h3>Запись и вопросы</h3>
+          <form class="contact" onsubmit="event.preventDefault(); sendMail();">
+            <input id="msg" type="text" placeholder="Имя + короткое сообщение" required>
+            <button type="submit">Отправить</button>
+          </form>
+        </div>
+
+      </section>
+    </header>
+
+    <footer>
+      <div style="display:flex;gap:14px;align-items:center">
+        <div style="font-weight:800">Анна Иванова</div>
+        <div class="muted">Репетитор английского • Онлайн / Офлайн</div>
+      </div>
+      <div class="contact-actions">
+        <a class="btn-ghost" href="https://wa.me/31201234567" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn-ghost" href="mailto:anna.tutor@example.com">Написать e-mail</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function sendMail(){
+      const text = encodeURIComponent(document.getElementById('msg').value || 'Хочу записаться на урок');
+      const subject = encodeURIComponent('Запись с сайта');
+      window.location.href = `mailto:anna.tutor@example.com?subject=${subject}&body=${text}`;
+    }
+  </script>
+</body>
+</html>
